@@ -2,46 +2,53 @@
 <html lang="sr-Latn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghost ECC — Politika privatnosti / Privacy Policy</title>
+<title>Ghost Talk — Politika privatnosti / Privacy Policy</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body><main>
-<h1>Ghost ECC</h1>
-<nav><a href="#sr">Srpski</a><a href="#en">English</a><a href="support.html">Podrška / Support</a></nav>
+<h1>Ghost Talk</h1>
+<p class="muted">Ranije Ghost ECC · Formerly Ghost ECC</p>
+<nav><a href="https://apps.apple.com/app/id6826897860">App Store</a><a href="#sr">Srpski</a><a href="#en">English</a><a href="support.html">Podrška / Support</a></nav>
 
 <section id="sr" lang="sr-Latn">
 <h2>Politika privatnosti</h2>
-<p class="muted">Važi od 25. oktobra 2026. Odgovorno lice: Lazar Popovic. Kontakt: <a href="mailto:popoviclazar65@gmail.com">popoviclazar65@gmail.com</a></p>
+<p class="muted">Ažurirano: decembar 2026. Odgovorno lice: Lazar Popovic. Kontakt: <a href="mailto:popoviclazar65@gmail.com">popoviclazar65@gmail.com</a></p>
 
-<p>Ghost ECC je aplikacija za privatne poruke bez naloga, broja telefona i email adrese. Poruke su šifrovane od kraja do kraja (libsignal), pa ih ni mi ni server ne možemo pročitati. Ova politika opisuje tačno koji podaci postoje i gdje.</p>
+<p>Ghost Talk je aplikacija za privatne poruke bez naloga, broja telefona i email adrese. Poruke su šifrovane od kraja do kraja (libsignal), pa ih ni mi ni server ne možemo pročitati. Ova politika opisuje tačno koji podaci postoje i gdje.</p>
 
 <h3>Na tvom uređaju</h3>
 <ul>
-<li>Identitetski ključ i kriptografsko stanje, kontakti sa imenima koja im ti daš, ključevi sandučića i podešavanja. Čuvaju se u iOS Keychain-u, samo na tom uređaju, bez iCloud sinhronizacije i bez bekapa.</li>
+<li>Identitetski ključ i kriptografsko stanje, kontakti sa imenima koja im ti daš, ključevi sandučića i podešavanja. Čuvaju se samo na tom uređaju, bez sinhronizacije i bez bekapa: na iPhone-u u iOS Keychain-u (bez iCloud-a), a na Androidu šifrovani ključem iz Android Keystore-a, u folderu koji se ne uključuje u bekap ni prenos na drugi telefon.</li>
 <li>Poruke, fotografije, glasovne poruke i fajlovi postoje samo u radnoj memoriji aplikacije, najduže 24 sata, i ne upisuju se na disk. Glasovne poruke se snimaju direktno u memoriju, bez fajla. Fotografijama se prije slanja uklanjaju EXIF i GPS podaci. Primljeni fajl napušta aplikaciju samo ako ga sam sačuvaš ili podijeliš.</li>
-<li>Mikrofon i kamera se koriste samo dok snimaš glasovnu poruku, odnosno skeniraš pozivnicu, i samo uz tvoju iOS dozvolu.</li>
+<li>Mikrofon i kamera se koriste samo dok snimaš glasovnu poruku, odnosno skeniraš pozivnicu ili sigurnosni kod, i samo uz tvoju dozvolu. QR kodovi se čitaju na samom uređaju.</li>
+<li>Grupe u kojima si član (ime grupe, članovi i njihovi javni ključevi) čuvaju se samo na tvom uređaju, u istoj zaštićenoj memoriji. Server ne zna da grupa postoji: svaka grupna poruka se šalje šifrovana posebno svakom članu. Članovi koji se ne poznaju povezuju se automatski preko administratora grupe, jednokratnom pozivnicom.</li>
+<li>Primljeni zahtjevi za kontakt (ime i poruka koje je napisao pošiljalac) ostaju na tvom uređaju dok ih ne prihvatiš ili odbiješ, najduže 7 dana. Odbijanje briše zahtjev; pošiljalac to ne saznaje.</li>
+<li><strong>Potvrde čitanja</strong> (samo ako ih uključiš): aplikacija javlja sagovorniku, šifrovano s kraja na kraj, koje si njegove poruke pročitao. Server ih vidi kao svaku drugu šifrovanu poruku.</li>
 </ul>
 
 <h3>Na serveru (relay.relayghostecc.net)</h3>
 <ul>
 <li><strong>Sandučići:</strong> nasumični identifikatori i javni ključevi sandučića preko kojih stižu poruke. Nisu povezani sa tvojim Ghost ID-em, imenom ni uređajem. Sandučić koji niko ne koristi 60 dana se briše.</li>
 <li><strong>Pozivnice:</strong> šifrovane jednokratne pozivnice, dok se ne iskoriste ili najduže 7 dana. Server ne može da ih pročita.</li>
+<li><strong>Kodovi pozivnica:</strong> kad napraviš pozivnicu, aplikacija na server ostavlja i link pozivnice, šifrovan ključem izvedenim iz koda od 10 znakova, pod oznakom izvedenom iz istog koda. Sam kod nikad ne stiže do servera, pa server ne može da pročita link. Briše se kad se pozivnica iskoristi ili otkaže, a najkasnije poslije 24 sata.</li>
+<li><strong>Adresa za kontakt</strong> (samo ako je uključiš): sandučić koji prima samo zahtjeve za kontakt, i link adrese šifrovan ključem izvedenim iz koda od 10 znakova, isto kao kod pozivnice. Kod se čuva najviše 30 dana i aplikacija ga obnavlja dok je adresa uključena; promjenom ili isključivanjem adrese odmah se briše. Zahtjevi su šifrovani za tebe (server ne vidi ni ime ni poruku) i čekaju na serveru dok ih aplikacija ne preuzme, najduže 7 dana. Server ograničava broj zahtjeva po adresi.</li>
 <li><strong>Poruke:</strong> šifrati poruka samo u radnoj memoriji servera, dok ih primalac ne preuzme ili najduže 24 sata. Nikad se ne upisuju na disk.</li>
-<li><strong>Obavještenja</strong> (samo ako ih uključiš): Apple-ov token za obavještenja tvog uređaja, samo u radnoj memoriji servera, da bi server mogao da javi „Nova poruka“. Obavještenje ne sadrži ime, Ghost ID ni sadržaj.</li>
+<li><strong>Obavještenja</strong> (samo ako ih uključiš): token za obavještenja tvog uređaja (na iPhone-u Apple-ov, na Androidu Google Firebase Cloud Messaging token), samo u radnoj memoriji servera, da bi server mogao da javi „Nova poruka“ i broj novih poruka (brojač je takođe samo u memoriji i briše se kad otvoriš aplikaciju). Obavještenje ne sadrži ime, Ghost ID ni sadržaj. Kad isključiš obavještenja, token se briše sa servera, a na Androidu i kod Google-a.</li>
 <li><strong>Tehnički podaci:</strong> kao svaki internet servis, server pri povezivanju vidi IP adresu, vrijeme i veličinu šifrovanih paketa. IP adresa se koristi u memoriji za zaštitu od zloupotrebe (ograničenje broja zahtjeva). Server ne vodi logove pristupa; IP adresa se može pojaviti samo u sistemskim zapisima o greškama, koji se automatski brišu nakon najviše 7 dana.</li>
 </ul>
 
 <h3>Šta ne prikupljamo</h3>
-<p>Nema naloga, broja telefona, email adrese, imenika, lokacije, analitike, reklama, praćenja niti SDK-ova trećih strana. Podatke ne prodajemo i ne dijelimo radi reklamiranja.</p>
+<p>Nema naloga, broja telefona, email adrese, imenika, lokacije, analitike, reklama ni praćenja. Jedina biblioteka treće strane koja šalje podatke van uređaja je Firebase Cloud Messaging u Android aplikaciji, i to samo ako uključiš obavještenja (Firebase analitika je isključena, a reklamni ID se ne koristi). Podatke ne prodajemo i ne dijelimo radi reklamiranja.</p>
 
 <h3>Treća lica</h3>
 <ul>
 <li><strong>Hetzner Online GmbH</strong> (Njemačka) obezbjeđuje server u data centru u Evropskoj uniji.</li>
-<li><strong>Apple</strong> isporučuje obavještenja (ako su uključena) i distribuira aplikaciju; Apple vidi da je uređaju stiglo obavještenje, ali ne i od koga ni šta.</li>
+<li><strong>Apple</strong> isporučuje obavještenja na iPhone (ako su uključena) i distribuira iOS aplikaciju; Apple vidi da je uređaju stiglo obavještenje, ali ne i od koga ni šta.</li>
+<li><strong>Google</strong> isporučuje obavještenja na Android (Firebase Cloud Messaging, ako su uključena) i distribuira Android aplikaciju (Google Play). Da bi isporučio obavještenje, Google dobija token i Firebase ID instalacije aplikacije i vidi da je uređaju stiglo obavještenje i broj novih poruka, ali ne i od koga ni šta.</li>
 </ul>
 
 <h3>Tvoja kontrola</h3>
-<p>Kontakt ili poruke možeš obrisati u aplikaciji. „Zaštita → Obriši moj identitet“ trajno briše ključeve, kontakte i podešavanja sa uređaja i sandučiće na serveru (ako je dostupan). Pošto ne znamo ko si, ne možemo povezati zahtjev sa tvojim podacima; brisanje zato radiš sam, u aplikaciji. Za pitanja o privatnosti piši na <a href="mailto:popoviclazar65@gmail.com">popoviclazar65@gmail.com</a>.</p>
+<p>Kontakt ili poruke možeš obrisati u aplikaciji. „Privacy → Delete my identity“ trajno briše ključeve, kontakte i podešavanja sa uređaja i sandučiće na serveru (ako je dostupan). Pošto ne znamo ko si, ne možemo povezati zahtjev sa tvojim podacima; brisanje zato radiš sam, u aplikaciji. Za pitanja o privatnosti piši na <a href="mailto:popoviclazar65@gmail.com">popoviclazar65@gmail.com</a>.</p>
 
 <h3>Zahtjevi organa vlasti</h3>
 <p>Ne možemo predati sadržaj poruka, jer ga nemamo u čitljivom obliku. Možemo predati samo ono što server u tom trenutku ima, a to je opisano iznad.</p>
@@ -57,33 +64,39 @@
 
 <section id="en" lang="en">
 <h2>Privacy Policy</h2>
-<p class="muted">Effective October 25, 2026. Controller: Lazar Popovic. Contact: <a href="mailto:popoviclazar65@gmail.com">popoviclazar65@gmail.com</a></p>
+<p class="muted">Updated: December 2026. Controller: Lazar Popovic. Contact: <a href="mailto:popoviclazar65@gmail.com">popoviclazar65@gmail.com</a></p>
 
-<p>Ghost ECC is a private messaging app without accounts, phone numbers or email addresses. Messages are end-to-end encrypted (libsignal), so neither we nor the server can read them. This policy describes exactly which data exists and where.</p>
+<p>Ghost Talk is a private messaging app without accounts, phone numbers or email addresses. Messages are end-to-end encrypted (libsignal), so neither we nor the server can read them. This policy describes exactly which data exists and where.</p>
 
 <h3>On your device</h3>
 <ul>
-<li>Your identity key and cryptographic state, contacts with the names you give them, mailbox keys and settings. They are stored in the iOS Keychain on that device only, without iCloud sync and without backups.</li>
+<li>Your identity key and cryptographic state, contacts with the names you give them, mailbox keys and settings. They are stored on that device only, without sync and without backups: on iPhone in the iOS Keychain (no iCloud), on Android encrypted with a key from the Android Keystore, in a folder excluded from backups and device transfers.</li>
 <li>Messages, photos, voice messages and files exist only in the app's memory, for 24 hours at most, and are never written to disk. Voice messages are recorded straight into memory, without a file. EXIF and GPS data are removed from photos before sending. A received file leaves the app only if you save or share it yourself.</li>
-<li>The microphone and camera are used only while you record a voice message or scan an invitation, and only with your iOS permission.</li>
+<li>The microphone and camera are used only while you record a voice message or scan an invitation or safety code, and only with your permission. QR codes are read on the device itself.</li>
+<li>Groups you are a member of (group name, members and their public keys) are stored only on your device, in the same protected storage. The server does not know a group exists: every group message is encrypted and sent separately to each member. Members who do not know each other are connected automatically through the group admin with a one-time invitation.</li>
+<li>Contact requests you receive (the name and note written by the sender) stay on your device until you accept or decline them, for 7 days at most. Declining deletes the request; the sender is not told.</li>
+<li><strong>Read receipts</strong> (only if you turn them on): the app tells your contact, end-to-end encrypted, which of their messages you have read. The server sees them as any other encrypted message.</li>
 </ul>
 
 <h3>On the server (relay.relayghostecc.net)</h3>
 <ul>
 <li><strong>Mailboxes:</strong> random identifiers and public keys of the mailboxes that messages arrive through. They are not linked to your Ghost ID, name or device. A mailbox unused for 60 days is deleted.</li>
 <li><strong>Invitations:</strong> encrypted one-time invitations, until used or for 7 days at most. The server cannot read them.</li>
+<li><strong>Invitation codes:</strong> when you create an invitation, the app also stores the invitation link, encrypted with a key derived from a 10-character code, under a lookup value derived from the same code. The code itself never reaches the server, so it cannot read the link. This is deleted when the invitation is used or cancelled, and after 24 hours at most.</li>
+<li><strong>Contact address</strong> (only if you turn it on): a mailbox that accepts only contact requests, and the address link encrypted with a key derived from a 10-character code, exactly like an invitation code. The code is kept for 30 days at most and renewed by the app while the address is on; changing or turning off the address deletes it at once. Requests are encrypted for you (the server sees neither the name nor the note) and wait on the server until your app fetches them, for 7 days at most. The server limits how many requests one address receives.</li>
 <li><strong>Messages:</strong> encrypted messages held only in the server's memory, until the recipient fetches them or for 24 hours at most. They are never written to disk.</li>
-<li><strong>Notifications</strong> (only if you turn them on): your device's Apple notification token, held only in the server's memory so it can say "New message". A notification contains no name, Ghost ID or content.</li>
+<li><strong>Notifications</strong> (only if you turn them on): your device's notification token (Apple's on iPhone, a Google Firebase Cloud Messaging token on Android), held only in the server's memory so it can say "New message" and show the number of new messages (that counter is also memory-only and resets when you open the app). A notification contains no name, Ghost ID or content. When you turn notifications off, the token is removed from the server, and on Android from Google as well.</li>
 <li><strong>Technical data:</strong> like any internet service, the server sees the IP address, time and size of encrypted packets when you connect. The IP address is used in memory to prevent abuse (rate limiting). The server keeps no access logs; an IP address can appear only in system error records, which are deleted automatically after 7 days at most.</li>
 </ul>
 
 <h3>What we don't collect</h3>
-<p>No accounts, phone numbers, email addresses, address book, location, analytics, ads, tracking or third-party SDKs. We don't sell data or share it for advertising.</p>
+<p>No accounts, phone numbers, email addresses, address book, location, analytics, ads or tracking. The only third-party library that sends data off the device is Firebase Cloud Messaging in the Android app, and only if you turn on notifications (Firebase Analytics is disabled and the advertising ID is not used). We don't sell data or share it for advertising.</p>
 
 <h3>Third parties</h3>
 <ul>
 <li><strong>Hetzner Online GmbH</strong> (Germany) provides the server in a data center in the European Union.</li>
-<li><strong>Apple</strong> delivers notifications (if enabled) and distributes the app; Apple sees that a notification reached the device, but not from whom or what it says.</li>
+<li><strong>Apple</strong> delivers notifications to iPhone (if enabled) and distributes the iOS app; Apple sees that a notification reached the device, but not from whom or what it says.</li>
+<li><strong>Google</strong> delivers notifications to Android (Firebase Cloud Messaging, if enabled) and distributes the Android app (Google Play). To deliver a notification, Google receives the token and the app's Firebase installation ID and sees that a notification reached the device and the number of new messages, but not from whom or what it says.</li>
 </ul>
 
 <h3>Your control</h3>
